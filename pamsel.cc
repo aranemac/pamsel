@@ -59,7 +59,7 @@ int main (int argc, char* argv[])
 {
    FILE *inf,*auf;
    int   l,n;
-   char *p,*pe,*p2;
+   char *p,*pe,*p2, *dot,*colon;
    int   verbose, compressed, listformat, debug, skipflags, auditid, showskippedonly, highscore, blocked, exception, fulldate;
    char  lastoption;
 
@@ -201,12 +201,17 @@ int main (int argc, char* argv[])
         if ( ! fulldate )  {  pe = strchr( buf+1, '.' );  if ( pe ) *pe = 0;  }  // shorten date format
         strncpy2(field[MS_DATE], buf+1, SBUF);
 
-	// modsec >= 2.9.8 changed output to errorlog. fixed this:
+	// fixed 2026 - modsec output client changed in modsec >=2.9.8
         if ( ! ( p = strstr(p+1, "[client ") ) ) {  if (verbose) printf("missing '[client ]'\n"); continue; } else
         if ( strstr(p+1, "[client ") )  { p = strstr(p+1, "[client "); }
 
         if ( ! ( pe = strstr(p, "]") ) ) {  if (verbose) printf("missing ']'\n"); continue; }
-        *pe = 0; strncpy2(field[MS_REF], p+8, SBUF);
+        *pe = 0;
+                // fixed 2026 - we have to strip port now:
+                colon = strrchr(p, ':');
+                dot   = strrchr(p, '.');
+                if (colon && (!dot || colon > dot))  *colon = 0;
+        strncpy2(field[MS_REF], p+8, SBUF);
 
 // Parsing ModSec
         if ( strncmp( pe+2, "ModSecurity", 11) != 0 ) { if (verbose) printf("missing 'ModSecurity'\n"); continue; }
