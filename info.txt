@@ -1,6 +1,5 @@
-pamsel 1.6.0
-(c) 2021.2022 A. Raphael (MIT)
-idicnet.de/pamsel
+pamsel 1.7.0
+(c) 2021, 2026 A. Raphael (MIT)
 
 
 ModSecurity - together with the OWASP core rules - is a powerful web application firewall (WAF) 
