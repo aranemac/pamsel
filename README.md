@@ -19,3 +19,4 @@ last changes:
 
 02.04.2022: new option -e (use default logfiles)<br>
 22.12.2021: colored output now only to console (escape sequences are unwanted if output is redirected or piped)
+23.12.2026: fixed error parsing (modsec changed output to log in 2.9.8)
