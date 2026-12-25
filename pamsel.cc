@@ -196,7 +196,6 @@ int main (int argc, char* argv[])
         blocked = ( strstr( buf, "Access denied" ) != NULL );
         if ( highscore  && ( compressed || ! blocked  ) )  {  continue; }  // skip these messages if not blocked or turned off by user
 
-
 // Parsing Apache
         if ( ! ( p = strstr(buf, "] ") ) ) {  if (verbose) printf("missing ']'\n"); continue; }
         *p = 0;
@@ -204,7 +203,7 @@ int main (int argc, char* argv[])
         strncpy2(field[MS_DATE], buf+1, SBUF);
 
         if ( ! ( p = strstr(p+1, "[client ") ) ) {  if (verbose) printf("missing '[client ]'\n"); continue; } else
-        if ( ! ( p = strstr(p+1, "[client ") ) ) {  if (verbose) printf("missing '[client ]'\n"); continue; }
+        if ( strstr(p+1, "[client ") )  { p = strstr(p+1, "[client "); }
 
         if ( ! ( pe = strstr(p, "]") ) ) {  if (verbose) printf("missing ']'\n"); continue; }
         *pe = 0; strncpy2(field[MS_REF], p+8, SBUF);
