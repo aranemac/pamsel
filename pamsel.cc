@@ -1,7 +1,6 @@
 // pamsel 'Parse ModSecurity Error-Log'
-// V 1.6.0 (c) 2021,2022  A. Raphael
+// V 1.7.0 (c) 2021,2026  A. Raphael
 // License: MIT
-// Contact: idicnet.de/pamsel
 
 
 const char VERSION[] = "1.6.0";
@@ -202,6 +201,7 @@ int main (int argc, char* argv[])
         if ( ! fulldate )  {  pe = strchr( buf+1, '.' );  if ( pe ) *pe = 0;  }  // shorten date format
         strncpy2(field[MS_DATE], buf+1, SBUF);
 
+	// modsec >= 2.9.8 changed output to errorlog. fixed this:
         if ( ! ( p = strstr(p+1, "[client ") ) ) {  if (verbose) printf("missing '[client ]'\n"); continue; } else
         if ( strstr(p+1, "[client ") )  { p = strstr(p+1, "[client "); }
 
